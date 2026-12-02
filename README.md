@@ -139,7 +139,7 @@ The full disclosure is also rendered in the site footer and on relevant content 
 
 ## Asset credits
 
-Photography is sourced from Wikimedia Commons, Rawpixel, StockSnap and NASA under CC0, public-domain, CC BY and CC BY-SA licences. Industrial footage is from Mixkit under the Mixkit Free License. File-level creator and licence credits are maintained at `/credits` and in `lib/data/credits.ts`.
+Photography is sourced from Wikimedia Commons, Rawpixel, StockSnap and NASA under CC0, public-domain, CC BY and CC BY-SA licences. Footage is from Wikimedia Commons (CC BY 3.0, CC BY-SA 3.0 NL, CC BY 4.0) and Mixkit (Mixkit Free License). File-level creator and licence credits are maintained at `/credits` and in `lib/data/credits.ts`.
 
 If this concept is taken forward, confirm all licences against the intended production use and replace illustrative imagery with approved company photography.
 

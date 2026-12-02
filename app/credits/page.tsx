@@ -34,8 +34,8 @@ const collections = [
     display: "commons.wikimedia.org",
     kind: "Photography",
     description:
-      "Industrial, offshore, pipeline, refinery and equipment photography contributed by Wikimedia Commons editors. Each file carries its own author, license and attribution record on its file page.",
-    licenses: ["CC BY 4.0", "CC BY-SA 4.0", "CC0 1.0", "Public domain"],
+      "Industrial, offshore, pipeline, refinery and equipment photography and video contributed by Wikimedia Commons editors. Each file carries its own author, license and attribution record on its file page.",
+    licenses: ["CC BY 3.0", "CC BY 4.0", "CC BY-SA 3.0 NL", "CC BY-SA 4.0", "CC0 1.0", "Public domain"],
   },
   {
     name: "Mixkit",
