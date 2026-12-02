@@ -1,0 +1,241 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Archivo Variable", Arial, sans-serif;
+    --font-sans: "Instrument Sans Variable", Arial, sans-serif;
+
+    --ink: #06141a;
+    --ink-soft: #0a1e26;
+    --charcoal: #0a1e26;
+    --bone: #edf3f3;
+    --mist: #f3f6f6;
+    --orange: #f97316;
+    --crimson: #b93f06;
+    --body: #33474f;
+
+    --line-dark: rgba(237, 243, 243, 0.14);
+    --line-dark-strong: rgba(237, 243, 243, 0.28);
+    --line-light: rgba(10, 30, 38, 0.14);
+    --header-h: 84px;
+  }
+
+  * {
+    border-color: var(--line-dark);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: auto;
+  }
+
+  body {
+    @apply bg-ink font-sans text-bone antialiased;
+    font-feature-settings: "ss01" on, "cv01" on;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--orange);
+    color: var(--ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 4px;
+    border-radius: 1px;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #06141a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1d3d48;
+    border: 2px solid #06141a;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--orange);
+  }
+
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-gutter;
+  }
+
+  .shell-tight {
+    @apply mx-auto w-full max-w-[82rem] px-gutter;
+  }
+
+  .display {
+    @apply font-display font-semibold;
+    font-stretch: 106%;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  /* One line across the page at every width; condensed on phones so it can be larger. */
+  .hero-line {
+    --room: calc(100vw - 2 * clamp(1.25rem, 4vw, 4.5rem));
+    font-size: min(calc(var(--room) / 26.2), 3.3rem);
+    letter-spacing: -0.035em;
+  }
+  @media (max-width: 767px) {
+    .hero-line {
+      font-stretch: 62%;
+      letter-spacing: -0.02em;
+      font-size: calc(var(--room) / 17);
+    }
+  }
+
+  .theme-light {
+    --line-dark: rgba(10, 30, 38, 0.14);
+    --line-dark-strong: rgba(10, 30, 38, 0.3);
+    @apply bg-paper text-charcoal;
+  }
+
+  .field-base {
+    @apply w-full border-0 border-b border-white/20 bg-transparent px-0 py-3 text-[0.975rem] text-bone transition-colors duration-300 placeholder:text-white/30 focus:border-orange focus:outline-none focus:ring-0;
+  }
+
+  .field-base-light {
+    @apply w-full border-0 border-b border-charcoal/25 bg-transparent px-0 py-3 text-[0.975rem] text-charcoal transition-colors duration-300 placeholder:text-charcoal/35 focus:border-crimson focus:outline-none focus:ring-0;
+  }
+
+  .prose-inmotion {
+    @apply text-[1.0625rem] leading-[1.8] text-body;
+  }
+  .prose-inmotion p + p {
+    @apply mt-6;
+  }
+  .prose-inmotion h2 {
+    @apply mt-14 text-display-sm text-charcoal;
+  }
+  .prose-inmotion h3 {
+    @apply mt-10 text-2xl font-semibold tracking-[-0.02em] text-charcoal;
+  }
+  .prose-inmotion ul {
+    @apply mt-6 space-y-3;
+  }
+  .prose-inmotion li {
+    @apply relative pl-6;
+  }
+  .prose-inmotion li::before {
+    content: "";
+    @apply absolute left-0 top-[0.72em] h-[5px] w-[5px] bg-orange;
+  }
+  .prose-inmotion blockquote {
+    @apply my-10 border-l-2 border-orange pl-6 font-display text-2xl leading-snug text-charcoal;
+  }
+}
+
+@layer utilities {
+  /* A swipeable row below the desktop breakpoint; whatever it was above it. */
+  @media (max-width: 1023px) {
+    .rail {
+      display: flex !important;
+      gap: 1rem !important;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      margin-inline: calc(-1 * clamp(1.25rem, 4vw, 4.5rem));
+      padding-inline: clamp(1.25rem, 4vw, 4.5rem);
+      scroll-padding-inline: clamp(1.25rem, 4vw, 4.5rem);
+    }
+    .rail::-webkit-scrollbar {
+      display: none;
+    }
+    .rail > * {
+      flex: 0 0 78%;
+      min-width: 0;
+      margin: 0 !important;
+      scroll-snap-align: start;
+    }
+    /* Slides waiting off to the side are already shown. */
+    .rail > *,
+    .rail > * > [style*="opacity"] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .rail > * {
+      flex-basis: 44%;
+    }
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
