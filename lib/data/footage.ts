@@ -1,9 +1,8 @@
 import type { BusinessAreaSlug } from "@/lib/types";
 
-export type Clip = "offshore-crew" | "offshore-helideck" | "north-sea-platform" | "seismic-vibrator";
-
-export const areaClip: Record<BusinessAreaSlug, Clip> = {
-  "asset-development": "north-sea-platform",
-  exploration: "seismic-vibrator",
-  "oil-and-gas-services": "offshore-crew",
+/** The photograph behind each business area's opening screen. */
+export const areaBackdrop: Record<BusinessAreaSlug, { src: string; alt: string }> = {
+  "asset-development": { src: "/images/offshore-dusk.jpg", alt: "An offshore production platform lit at dusk." },
+  exploration: { src: "/images/offshore-aerial.jpg", alt: "A semi-submersible drilling rig." },
+  "oil-and-gas-services": { src: "/images/pipeline.jpg", alt: "Crews beside large-bore pipe on a pipeline spread." },
 };

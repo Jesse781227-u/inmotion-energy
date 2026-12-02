@@ -4,8 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRef, type ReactNode } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { LoopVideo } from "@/components/ui/loop-video";
-import type { Clip } from "@/lib/data/footage";
 import { cn } from "@/lib/utils";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -79,7 +77,7 @@ export function PageHero({
   image,
   imageAlt,
   breadcrumb,
-  video,
+  backdrop,
   size = "md",
 }: {
   title: ReactNode;
@@ -88,10 +86,11 @@ export function PageHero({
   image?: string;
   imageAlt?: string;
   breadcrumb?: { label: string; href?: string }[];
-  /** Footage behind the heading. */
-  video?: Clip;
+  /** A full-screen photograph behind the heading. */
+  backdrop?: { src: string; alt: string };
   size?: "md" | "lg";
 }) {
+  const reduced = useReducedMotion();
   const heading = (
     <div className="shell relative">
       {breadcrumb && <Breadcrumb items={breadcrumb} />}
@@ -126,11 +125,18 @@ export function PageHero({
     </div>
   );
 
-  if (video) {
+  if (backdrop) {
     return (
       <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink pb-16 pt-40">
-        <LoopVideo clip={video} className="absolute inset-0 h-full w-full object-cover" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-ink/10" />
+        <motion.div
+          initial={reduced ? false : { scale: 1.12 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 2.4, ease }}
+          className="absolute inset-0"
+        >
+          <Image src={backdrop.src} alt={backdrop.alt} fill priority sizes="100vw" className="object-cover" />
+        </motion.div>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/10" />
         {heading}
       </section>
     );

@@ -14,7 +14,7 @@ import {
   areaAccent,
   accentText,
 } from "@/components/corporate/accent";
-import { areaClip } from "@/lib/data/footage";
+import { areaBackdrop } from "@/lib/data/footage";
 import { cn } from "@/lib/utils";
 
 const focusVisual: Record<BusinessAreaSlug, { src: string; alt: string }> = {
@@ -94,7 +94,7 @@ export function BusinessAreaPage({ area }: { area: BusinessArea }) {
         ]}
         title={area.title}
         intro={area.strapline}
-        video={areaClip[area.slug]}
+        backdrop={areaBackdrop[area.slug]}
         
       />
 

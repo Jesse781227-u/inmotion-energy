@@ -30,7 +30,7 @@ export default function TermsPage() {
         },
         {
           title: "Images and models",
-          body: ["Photographs, footage and 3D models belong to their authors and are used under the licences listed on the credits page. They do not show company sites, or equipment the company owns or supplies. Maker names visible in photographs belong to their owners, who have no connection with this website."],
+          body: ["Photographs and 3D models belong to their authors and are used under the licences listed on the credits page. They do not show company sites, or equipment the company owns or supplies. Maker names visible in photographs belong to their owners, who have no connection with this website."],
         },
         {
           title: "Other websites",

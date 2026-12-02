@@ -2,7 +2,7 @@
 
 A frontend-complete demonstration website for **Inmotion Energy Limited**, a Nigerian oil & gas company with business areas in asset development, exploration and oil & gas services.
 
-The experience combines original real-time 3D, cinematic footage, editorial photography, scroll choreography and a functional equipment catalogue with a quotation enquiry workflow. There is no production backend, CMS, database, checkout or payment integration.
+The experience combines original real-time 3D, editorial photography, scroll choreography and a functional equipment catalogue with a quotation enquiry workflow. There is no production backend, CMS, database, checkout or payment integration.
 
 ---
 
@@ -54,14 +54,13 @@ Requires Node.js 20.9+ (developed on Node 24).
 | `/resources` | Document library with browser-generated PDFs |
 | `/consultation` | Structured business enquiry form |
 | `/contact` | Office details, illustrative location diagram, contact form |
-| `/credits` | Photography, footage and licence credits |
+| `/credits` | Photography and licence credits |
 | `/documents/*.pdf` | Static demonstration documents generated for the build |
 
 ### Interaction and media
 
 - **3D**: one React Three Fiber scene on the homepage, from the platform down to the seabed. It renders only while visible. Reduced-motion visitors and browsers without WebGL get an image.
 - **Motion**: Motion (framer-motion) for scroll-linked scenes, reveals, filtering and page transitions; Lenis for smooth scrolling.
-- **Video**: muted footage that plays only while on screen; poster under reduced motion.
 - **Equipment enquiry**: add products to a browser-local enquiry list, edit quantities, complete a validated quotation form and receive a demo confirmation with a local reference. No email is sent.
 - **PDF generation**: corporate resources and equipment datasheets are generated in the browser with jsPDF and clearly marked as illustrative.
 - **Forms**: native validation helpers, accessible error messages, focus management and simulated submission states. Enquiries are stored in `localStorage` only so the confirmation statement is accurate.
@@ -102,7 +101,6 @@ lib/
   utils.ts               Formatting, validation and class utilities
 public/
   images/                Optimised photography and product plates
-  videos/                Compressed industrial footage
   documents/             Static demonstration PDFs
 ```
 
@@ -117,7 +115,7 @@ All content is centralised under `lib/data/`:
 - `equipment.ts` — illustrative equipment catalogue
 - `articles.ts` / `news.ts` — editorial demonstration content
 - `resources.ts` — document library
-- `credits.ts` — image and footage attribution
+- `credits.ts` — image attribution
 
 To connect a CMS or backend later, replace these modules with data-fetching functions that return the same TypeScript interfaces. Form handlers are isolated in `components/forms` and `components/commercial/quotation-form.tsx`; replace the `setTimeout` simulation and `saveDemoSubmission` calls with real API requests.
 
@@ -139,7 +137,7 @@ The full disclosure is also rendered in the site footer and on relevant content 
 
 ## Asset credits
 
-Photography is sourced from Wikimedia Commons, Rawpixel, StockSnap and NASA under CC0, public-domain, CC BY and CC BY-SA licences. Footage is from Wikimedia Commons (CC BY 3.0, CC BY-SA 3.0 NL, CC BY 4.0) and Mixkit (Mixkit Free License). File-level creator and licence credits are maintained at `/credits` and in `lib/data/credits.ts`.
+Photography is sourced from Wikimedia Commons, Rawpixel, StockSnap and NASA under CC0, public-domain, CC BY and CC BY-SA licences. and Mixkit (Mixkit Free License). File-level creator and licence credits are maintained at `/credits` and in `lib/data/credits.ts`.
 
 If this concept is taken forward, confirm all licences against the intended production use and replace illustrative imagery with approved company photography.
 

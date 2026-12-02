@@ -2,7 +2,7 @@ export type ImageCredit = {
   title: string;
   creator: string;
   license: string;
-  source: "Wikimedia Commons" | "Rawpixel" | "StockSnap" | "NASA" | "Library of Congress" | "Mixkit";
+  source: "Wikimedia Commons" | "Rawpixel" | "StockSnap" | "NASA" | "Library of Congress";
   href: string;
 };
 
@@ -272,33 +272,5 @@ export const imageCredits: ImageCredit[] = [
     license: "Public domain",
     source: "NASA",
     href: "https://www.rawpixel.com/image/1207195/moon-landing-photograph",
-  },
-  {
-    title: "Petrochemical plant at night (video)",
-    creator: "Mixkit",
-    license: "Mixkit Free License",
-    source: "Mixkit",
-    href: "https://mixkit.co/free-stock-video/oil/",
-  },
-  {
-    title: "Offshore platform crew and helideck (video excerpts, trimmed)",
-    creator: "onsaardgas.nl",
-    license: "CC BY 3.0",
-    source: "Wikimedia Commons",
-    href: "https://commons.wikimedia.org/wiki/File:Werken_In_De_Wereld_Van_Olie_En_Gas_-_Aardgas_Update_20.webm",
-  },
-  {
-    title: "Oil platform in the North Sea (video excerpt, trimmed)",
-    creator: "Marc Plomp",
-    license: "CC BY-SA 3.0 nl",
-    source: "Wikimedia Commons",
-    href: "https://commons.wikimedia.org/wiki/File:Olieplatform_in_de_Noordzee-4804238.webm",
-  },
-  {
-    title: "Seismic vibrator (video excerpt, trimmed and cropped)",
-    creator: "Zátonyi Sándor (ifj.), FizFilm",
-    license: "CC BY 4.0",
-    source: "Wikimedia Commons",
-    href: "https://commons.wikimedia.org/wiki/File:Seismic_vibrator.webm",
   },
 ];

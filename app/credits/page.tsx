@@ -8,7 +8,7 @@ import { imageCredits } from "@/lib/data/credits";
 export const metadata: Metadata = {
   title: "Credits — photography & licensing",
   description:
-    "Photography, footage and licensing credits for the Inmotion Energy website demonstration, including Wikimedia Commons and Mixkit source collections.",
+    "Photography and licensing credits for the Inmotion Energy website demonstration, including Wikimedia Commons.",
   alternates: { canonical: "/credits" },
   openGraph: {
     type: "website",
@@ -34,17 +34,8 @@ const collections = [
     display: "commons.wikimedia.org",
     kind: "Photography",
     description:
-      "Industrial, offshore, pipeline, refinery and equipment photography and video contributed by Wikimedia Commons editors. Each file carries its own author, license and attribution record on its file page.",
-    licenses: ["CC BY 3.0", "CC BY 4.0", "CC BY-SA 3.0 NL", "CC BY-SA 4.0", "CC0 1.0", "Public domain"],
-  },
-  {
-    name: "Mixkit",
-    href: "https://mixkit.co",
-    display: "mixkit.co",
-    kind: "Stock footage",
-    description:
-      "Atmospheric background footage used in the demonstration video sections. The Mixkit Free License permits commercial and non-commercial use without a required attribution.",
-    licenses: ["Mixkit Free License"],
+      "Industrial, offshore, pipeline, refinery and equipment photography contributed by Wikimedia Commons editors. Each file carries its own author, license and attribution record on its file page.",
+    licenses: ["CC BY 4.0", "CC BY-SA 4.0", "CC0 1.0", "Public domain"],
   },
   {
     name: "Sketchfab",
@@ -91,12 +82,6 @@ const licenses = [
     requirement:
       "No known copyright restrictions in the source jurisdiction. Attribution is not required.",
   },
-  {
-    code: "Mixkit Free License",
-    name: "Mixkit free license",
-    requirement:
-      "Free use in commercial and non-commercial projects. Attribution not required under the source license.",
-  },
 ];
 
 export default function CreditsPage() {
@@ -118,7 +103,7 @@ export default function CreditsPage() {
         }
         intro={
           <>
-            Photography and footage used across this demonstration come from
+            Photography used across this demonstration come from
             public collections. This page records the source collections and
             license types, and states plainly where attribution stops.
           </>
@@ -150,7 +135,7 @@ export default function CreditsPage() {
                 </p>
                 <div className="mt-8">
                   <DemoNotice tone="light">
-                    Photographs and footage are illustrative. They are not
+                    Photographs are illustrative. They are not
                     records of Inmotion Energy facilities, projects, people or
                     clients, and no endorsement by a photographer or collection
                     is implied.

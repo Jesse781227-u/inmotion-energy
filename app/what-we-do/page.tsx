@@ -92,7 +92,7 @@ export default function WhatWeDoPage() {
         ]}
         title="What we do"
         intro="Asset development, exploration and oil and gas services."
-        video="offshore-helideck"
+        backdrop={{ src: "/images/offshore-day.jpg", alt: "An offshore production platform with its flare lit." }}
         
       />
 
