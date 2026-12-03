@@ -4,12 +4,14 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { businessAreas } from "@/lib/data/services";
 import { useScene } from "@/components/three/scene-stage";
 import { ButtonLink, TextLink } from "@/components/ui/button";
+import { LogoMark } from "@/components/ui/logo";
+import { useSmoothScroll } from "@/components/providers/smooth-scroll";
 import { TelemetryHUD } from "@/src/components/ui/TelemetryHUD";
 import { frameState, useExperienceStore } from "@/src/store/useExperienceStore";
 
@@ -89,6 +91,30 @@ function Panel({ children, onFocus }: { children: ReactNode; onFocus: () => void
   );
 }
 
+/** Covers the page until the opening scene has loaded and drawn its first frame. */
+function LoadingCover({ show, children }: { show: boolean; children: ReactNode }) {
+  return (
+    <AnimatePresence>
+      {show && (
+        <motion.div
+          key="cover"
+          role="status"
+          aria-label="Loading"
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.9, ease: "easeOut" }}
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-ink text-bone"
+        >
+          <div className="flex w-44 flex-col items-center gap-7">
+            <LogoMark className="h-11 w-11" />
+            <div className="h-[2px] w-full">{children}</div>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 /** One descent on one scroll: from the platform, through the surface, to the seabed. */
 export function Experience() {
   const section = useRef<HTMLElement>(null);
@@ -97,6 +123,35 @@ export function Experience() {
   const { ref, active, quality, show, unsupported } = useScene();
   const [ready, setReady] = useState(false);
   const still = reduced || unsupported;
+  const [gaveUp, setGaveUp] = useState(false);
+  const loading = !still && !ready && !gaveUp;
+  const scroll = useSmoothScroll();
+
+  // Hold the page at the top while the scene loads; never longer than 40 seconds.
+  useEffect(() => {
+    if (!loading) return;
+    window.scrollTo(0, 0);
+    scroll.stop();
+    // Capture phase, so the smooth scroller never sees these events.
+    const block = (event: Event) => {
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    const keys = (event: KeyboardEvent) => {
+      if ([" ", "PageDown", "PageUp", "ArrowDown", "ArrowUp", "End", "Home"].includes(event.key)) block(event);
+    };
+    window.addEventListener("wheel", block, { passive: false, capture: true });
+    window.addEventListener("touchmove", block, { passive: false, capture: true });
+    window.addEventListener("keydown", keys, true);
+    const timer = window.setTimeout(() => setGaveUp(true), 40000);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("wheel", block, true);
+      window.removeEventListener("touchmove", block, true);
+      window.removeEventListener("keydown", keys, true);
+      scroll.start();
+    };
+  }, [loading, scroll]);
 
   // The camera keeps the platform centred in what the sheet leaves uncovered.
   useEffect(() => {
@@ -156,6 +211,7 @@ export function Experience() {
 
   return (
     <section ref={section} className="relative h-[700vh] bg-ink">
+      <LoadingCover show={loading}>{show && <LoaderOverlay ready={ready} />}</LoadingCover>
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div ref={ref} className="absolute inset-0">
           {show && (
@@ -194,7 +250,6 @@ export function Experience() {
         <div data-after-hero className="opacity-0">
           <TelemetryHUD />
         </div>
-        {show && <LoaderOverlay ready={ready} />}
       </div>
     </section>
   );
