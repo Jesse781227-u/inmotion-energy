@@ -20,6 +20,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 
 /** Where each business area is told, as [enter, full, leave, gone]. */
 const chapters = [
+  { slug: "operation-and-maintenance", range: [0.26, 0.3, 0.37, 0.41], label: "Operation & maintenance" },
   { slug: "oil-and-gas-services", range: [0.45, 0.5, 0.56, 0.6], label: "Oil & gas services" },
   { slug: "exploration", range: [0.63, 0.68, 0.74, 0.78], label: "Exploration" },
   { slug: "asset-development", range: [0.82, 0.87, 0.97, 1], label: "Asset development" },
@@ -34,7 +35,7 @@ function HeroSheet() {
         Powering the development of tomorrow’s energy assets.
       </h1>
       <ul className="mt-3 grid grid-cols-2 gap-x-4 sm:mt-6 sm:gap-x-8 sm:gap-y-1 md:flex md:flex-wrap md:justify-between">
-        {[...businessAreas.map((area) => ({ href: `/what-we-do/${area.slug}`, label: area.title })), { href: "/consultation", label: "Request a consultation" }].map(
+        {businessAreas.map((area) => ({ href: `/what-we-do/${area.slug}`, label: area.title })).map(
           ({ href, label }) => (
             <li key={href}>
               <Link
@@ -63,7 +64,7 @@ function Fallback() {
         </div>
         <HeroSheet />
       </div>
-      <div className="shell grid gap-12 py-section md:grid-cols-3">
+      <div className="shell grid gap-12 py-section md:grid-cols-2 xl:grid-cols-4">
         {chapters.map(({ slug, label }) => {
           const area = businessAreas.find((item) => item.slug === slug)!;
           return (

@@ -8,7 +8,7 @@ import { DisciplineChapter } from "@/components/corporate/discipline-chapter";
 export const metadata: Metadata = {
   title: { absolute: "What We Do | Inmotion Energy Limited" },
   description:
-    "Three connected business areas — oil and gas asset development, exploration and oil & gas services — in Nigeria.",
+    "Asset development, exploration, operation and maintenance, and oil & gas services in Nigeria.",
   alternates: { canonical: "/what-we-do" },
 };
 
@@ -17,6 +17,7 @@ const chapterAlt: Record<BusinessAreaSlug, string> = {
     "Industrial access road and storage infrastructure at night, with refinery structures lit in the distance.",
   exploration:
     "Offshore production platform illuminated at dusk, with its flare stack burning against the sky.",
+  "operation-and-maintenance": "A gas compressor package with its pipework and valves.",
   "oil-and-gas-services":
     "Welder in protective equipment joining a large steel pipe in a fabrication workshop.",
 };
@@ -27,7 +28,8 @@ const chapterLayout: Record<
 > = {
   "asset-development": { imageSide: "right", tone: "light" },
   exploration: { imageSide: "left", tone: "dark" },
-  "oil-and-gas-services": { imageSide: "right", tone: "light" },
+  "operation-and-maintenance": { imageSide: "right", tone: "light" },
+  "oil-and-gas-services": { imageSide: "left", tone: "dark" },
 };
 
 export default function WhatWeDoPage() {
@@ -41,7 +43,7 @@ export default function WhatWeDoPage() {
           { label: "What we do" },
         ]}
         title="What we do"
-        intro="Asset development, exploration and oil and gas services."
+        intro="Asset development, exploration, operation and maintenance, and oil and gas services."
         backdrop={{ src: "/images/offshore-day.jpg", alt: "An offshore production platform with its flare lit." }}
         
       />

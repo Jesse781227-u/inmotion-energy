@@ -22,6 +22,7 @@ export const company: CompanyProfile = {
   businessAreas: [
     "Development of Oil & Gas Assets",
     "Exploration",
+    "Operation & Maintenance of Oil & Gas Assets",
     "Oil & Gas Services",
   ],
 };

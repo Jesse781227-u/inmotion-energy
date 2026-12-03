@@ -1,11 +1,13 @@
 export type BusinessAreaSlug =
   | "asset-development"
   | "exploration"
+  | "operation-and-maintenance"
   | "oil-and-gas-services";
 
 export type ProjectCategory =
   | "Asset Development"
   | "Exploration"
+  | "Operation & Maintenance"
   | "Oil & Gas Services";
 
 export type EquipmentCategory =

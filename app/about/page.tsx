@@ -11,7 +11,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: { absolute: "About | Inmotion Energy Limited" },
   description:
-    "Inmotion Energy Limited is a Nigerian oil and gas company working across asset development, exploration and oil & gas services.",
+    "Inmotion Energy Limited is a Nigerian oil and gas company working across asset development, exploration, operation and maintenance, and oil & gas services.",
   alternates: { canonical: "/about" },
 };
 

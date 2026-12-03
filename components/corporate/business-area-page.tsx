@@ -28,11 +28,17 @@ const work: Record<BusinessAreaSlug, { title: string; description: string }[]> =
     { title: "Portfolio review", description: "Which blocks to keep, drill, farm out or sell." },
     { title: "Peer review", description: "An independent check before a well is committed." },
   ],
+  "operation-and-maintenance": [
+    { title: "Production operations", description: "Running wells, flowlines and plant day to day." },
+    { title: "Planned maintenance", description: "Scheduled servicing of pumps, compressors, valves and generators." },
+    { title: "Repairs and overhauls", description: "Breakdowns fixed and major equipment rebuilt." },
+    { title: "Shutdowns and turnarounds", description: "Planned outages run to schedule." },
+    { title: "Spares and stores", description: "The right parts on site before they are needed." },
+  ],
   "oil-and-gas-services": [
     { title: "Field operations", description: "Crews and supervision for day-to-day production work." },
     { title: "Asset integrity", description: "Inspection, corrosion monitoring and repair of pipelines and plant." },
     { title: "Equipment and logistics", description: "Sourcing, delivery and installation of field equipment." },
-    { title: "Maintenance and turnarounds", description: "Planned shutdowns, overhauls and repairs." },
     { title: "Site safety", description: "Permits, inspections and supervision on every job." },
   ],
 };
@@ -46,6 +52,10 @@ const workImage: Record<BusinessAreaSlug, { src: string; alt: string }> = {
     src: "/images/core-samples.jpg",
     alt: "Rock core samples laid out on a rack for geological description.",
   },
+  "operation-and-maintenance": {
+    src: "/images/equipment-photo-pump.jpg",
+    alt: "A centrifugal pump and motor on a skid.",
+  },
   "oil-and-gas-services": {
     src: "/images/equipment-wellhead.jpg",
     alt: "Wellhead valves, flanges and flow-control equipment at a field location.",
@@ -56,6 +66,7 @@ const workImage: Record<BusinessAreaSlug, { src: string; alt: string }> = {
 const areaEquipment: Record<BusinessAreaSlug, string[]> = {
   "asset-development": ["Rotating Equipment", "Power Generation", "Pipeline & Fittings"],
   exploration: [],
+  "operation-and-maintenance": ["Rotating Equipment", "Power Generation", "Flow Control", "Instrumentation"],
   "oil-and-gas-services": ["Flow Control", "Drilling & Wellhead", "Pipeline & Fittings", "Instrumentation"],
 };
 

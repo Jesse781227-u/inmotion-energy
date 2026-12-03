@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: "%s | Inmotion Energy Limited",
   },
   description:
-    "Inmotion Energy Limited is a Nigerian oil and gas company focused on asset development, exploration and oil & gas services.",
+    "Inmotion Energy Limited is a Nigerian oil and gas company focused on asset development, exploration, operation and maintenance, and oil & gas services.",
   keywords: [
     "Inmotion Energy",
     "Nigerian oil and gas",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     siteName: "Inmotion Energy Limited",
     title: "Inmotion Energy Limited | Oil and gas, Nigeria",
     description:
-      "Asset development, exploration and oil & gas services.",
+      "Asset development, exploration, operation and maintenance, and oil & gas services.",
     images: [
       {
         url: "/images/og.jpg",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Inmotion Energy Limited",
     description:
-      "Asset development, exploration and oil & gas services.",
+      "Asset development, exploration, operation and maintenance, and oil & gas services.",
     images: ["/images/og.jpg"],
   },
   robots: {

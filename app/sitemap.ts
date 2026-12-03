@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/what-we-do",
     "/what-we-do/asset-development",
     "/what-we-do/exploration",
+    "/what-we-do/operation-and-maintenance",
     "/what-we-do/oil-and-gas-services",
     "/projects",
     "/equipment",

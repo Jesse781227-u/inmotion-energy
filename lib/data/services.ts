@@ -206,8 +206,42 @@ export const businessAreas: BusinessArea[] = [
     },
   },
   {
-    slug: "oil-and-gas-services",
+    slug: "operation-and-maintenance",
     index: "03",
+    title: "Operation & Maintenance",
+    shortTitle: "Operation & Maintenance",
+    strapline: "Keeping oil and gas assets running.",
+    summary:
+      "Operation and maintenance of oil and gas assets: production operations, planned maintenance, repairs and shutdowns.",
+    introduction: [
+      "Operation and maintenance of oil and gas assets, from day-to-day production to planned shutdowns.",
+    ],
+    image: "/images/equipment-photo-compressor.jpg",
+    imageAlt: "A gas compressor package with its pipework and valves.",
+    focus: [
+      "Production operations",
+      "Planned maintenance",
+      "Repairs and overhauls",
+      "Shutdowns and turnarounds",
+    ],
+    capabilities: [
+      { title: "Production operations", description: "Running wells, flowlines and plant day to day." },
+      { title: "Planned maintenance", description: "Scheduled servicing of pumps, compressors, valves and generators." },
+      { title: "Repairs and overhauls", description: "Breakdowns fixed and major equipment rebuilt." },
+      { title: "Shutdowns and turnarounds", description: "Planned outages run to schedule." },
+    ],
+    process: [],
+    principles: [],
+    relatedProjects: ["wellhead-integrity-maintenance-campaign"],
+    seo: {
+      title: "Operation & Maintenance | Inmotion Energy Limited",
+      description:
+        "Operation and maintenance of oil and gas assets in Nigeria: production operations, planned maintenance, repairs, shutdowns and turnarounds.",
+    },
+  },
+  {
+    slug: "oil-and-gas-services",
+    index: "04",
     title: "Oil & Gas Services",
     shortTitle: "Services",
     strapline: "Field delivery with engineering discipline.",

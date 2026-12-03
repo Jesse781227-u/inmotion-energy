@@ -9,12 +9,12 @@ import { DemoNotice } from "@/components/ui/demo-notice";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "An illustrative portfolio of fictional oil and gas case studies across asset development, exploration and oil & gas services — structured to show how Inmotion Energy frames, scopes and delivers projects.",
+    "An illustrative portfolio of fictional oil and gas case studies across asset development, exploration, operation and maintenance, and oil & gas services — structured to show how Inmotion Energy frames, scopes and delivers projects.",
   alternates: { canonical: "/projects" },
   openGraph: {
     title: "Projects — Illustrative Portfolio",
     description:
-      "Fictional case studies across asset development, exploration and oil & gas services. Illustrative demonstration content, not completed Inmotion Energy work.",
+      "Fictional case studies across asset development, exploration, operation and maintenance, and oil & gas services. Illustrative demonstration content, not completed Inmotion Energy work.",
     url: "/projects",
     images: [
       {

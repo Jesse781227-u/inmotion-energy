@@ -10,6 +10,7 @@ export type Accent = "orange" | "crimson" | "flame";
 export const areaAccent: Record<BusinessAreaSlug, Accent> = {
   "asset-development": "orange",
   exploration: "crimson",
+  "operation-and-maintenance": "orange",
   "oil-and-gas-services": "flame",
 };
 

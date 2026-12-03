@@ -14,7 +14,7 @@ export const mainNav: NavItem[] = [
   {
     label: "What We Do",
     href: "/what-we-do",
-    description: "Asset development, exploration and services.",
+    description: "Four areas of oil and gas work.",
     children: [
       {
         label: "Asset Development",
@@ -25,6 +25,11 @@ export const mainNav: NavItem[] = [
         label: "Exploration",
         href: "/what-we-do/exploration",
         description: "Evaluation, subsurface insight and exploration support.",
+      },
+      {
+        label: "Operation & Maintenance",
+        href: "/what-we-do/operation-and-maintenance",
+        description: "Running and maintaining oil and gas assets.",
       },
       {
         label: "Oil & Gas Services",
@@ -55,6 +60,7 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
     links: [
       { label: "Asset Development", href: "/what-we-do/asset-development" },
       { label: "Exploration", href: "/what-we-do/exploration" },
+      { label: "Operation & Maintenance", href: "/what-we-do/operation-and-maintenance" },
       { label: "Oil & Gas Services", href: "/what-we-do/oil-and-gas-services" },
       { label: "Equipment Catalogue", href: "/equipment" },
     ],

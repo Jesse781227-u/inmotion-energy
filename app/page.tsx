@@ -20,7 +20,7 @@ export default function HomePage() {
     name: company.name,
     url: "https://inmotionenergy.example",
     description:
-      "Nigerian oil and gas company focused on asset development, exploration and oil & gas services.",
+      "Nigerian oil and gas company focused on asset development, exploration, operation and maintenance, and oil & gas services.",
     address: {
       "@type": "PostalAddress",
       streetAddress: company.address.line1,

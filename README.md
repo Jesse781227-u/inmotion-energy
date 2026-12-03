@@ -1,6 +1,6 @@
 # Inmotion Energy — Immersive Corporate Website
 
-A frontend-complete demonstration website for **Inmotion Energy Limited**, a Nigerian oil & gas company with business areas in asset development, exploration and oil & gas services.
+A frontend-complete demonstration website for **Inmotion Energy Limited**, a Nigerian oil & gas company with business areas in asset development, exploration, operation and maintenance, and oil & gas services.
 
 The experience combines original real-time 3D, editorial photography, scroll choreography and a functional equipment catalogue with a quotation enquiry workflow. There is no production backend, CMS, database, checkout or payment integration.
 
@@ -37,7 +37,7 @@ Requires Node.js 20.9+ (developed on Node 24).
 | `/sustainability` | Safety, environment, communities and local content (illustrative) |
 | `/careers` | Disciplines, hiring, local-only interest form |
 | `/privacy`, `/terms` | Privacy and terms |
-| `/what-we-do` | Overview of the three business areas |
+| `/what-we-do` | Overview of the four business areas |
 | `/what-we-do/asset-development` | Asset development page |
 | `/what-we-do/exploration` | Exploration page |
 | `/what-we-do/oil-and-gas-services` | Oil & gas services page |
@@ -106,7 +106,7 @@ All content is centralised under `lib/data/`:
 
 - `company.ts` — verified company details and disclosure copy
 - `navigation.ts` — primary and footer navigation
-- `services.ts` — three business areas
+- `services.ts` — four business areas
 - `projects.ts` — illustrative project portfolio
 - `equipment.ts` — illustrative equipment catalogue
 - `articles.ts` — editorial demonstration content
