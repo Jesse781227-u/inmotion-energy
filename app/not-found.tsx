@@ -36,7 +36,7 @@ export default function NotFound() {
             {[
               { label: "What we do", href: "/what-we-do" },
               { label: "Projects", href: "/projects" },
-              { label: "Insights", href: "/insights" },
+              { label: "Blog", href: "/blog" },
               { label: "Contact", href: "/contact" },
             ].map((link) => (
               <li key={link.href}>

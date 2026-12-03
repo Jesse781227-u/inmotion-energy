@@ -23,7 +23,7 @@ export function InsightsSection() {
   return (
     <section className="bg-ink py-section">
       <div className="shell">
-        <SectionHeader title="Insights" action={<TextLink href="/insights">All insights</TextLink>} />
+        <SectionHeader title="Blog" action={<TextLink href="/blog">All posts</TextLink>} />
         <ul
           className="rail relative mt-10 lg:mt-12 lg:!block"
           onPointerMove={(event) => {
@@ -36,7 +36,7 @@ export function InsightsSection() {
           {list.map((article, index) => (
             <li key={article.slug} onPointerEnter={() => setActive(index)}>
               <Link
-                href={`/insights/${article.slug}`}
+                href={`/blog/${article.slug}`}
                 className="grid gap-4 lg:grid-cols-12 lg:items-baseline lg:border-t lg:border-bone/15 lg:py-9"
               >
                 <div className="relative aspect-[4/3] overflow-hidden lg:hidden">

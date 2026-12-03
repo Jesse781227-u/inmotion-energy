@@ -4,13 +4,12 @@ import { Clock, MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/ui/page-hero";
 import { ContactForm } from "@/components/forms/contact-form";
 import { LocationMap } from "@/components/contact/location-map";
-import { DemoNotice } from "@/components/ui/demo-notice";
 import { company, companyAddressLines } from "@/lib/data/company";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Inmotion Energy Limited at 33 Kumasi Crescent, Find the office Office hours, telephone and a demonstration contact form.",
+    "Contact Inmotion Energy Limited at 33 Kumasi Crescent, office hours, telephone and a demonstration contact form.",
   alternates: { canonical: "/contact" },
 };
 
@@ -76,9 +75,6 @@ export default function ContactPage() {
               </h2>
               <div className="mt-6">
                 <LocationMap />
-              </div>
-              <div className="mt-4">
-                <DemoNotice tone="light">Approximate location. Not to scale.</DemoNotice>
               </div>
             </div>
             <div className="lg:col-span-5">

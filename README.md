@@ -32,9 +32,8 @@ Requires Node.js 20.9+ (developed on Node 24).
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Homepage: scroll-driven 3D descent from platform to seabed, company film, process, sideways project gallery, insights, consultation CTA |
+| `/` | Homepage: scroll-driven 3D descent from platform to seabed, company film, process, sideways project gallery, blog, consultation CTA |
 | `/about` | Company overview, vision and mission, values, operating philosophy, HSE, governance, profile download |
-| `/history` | Company today and public industry timeline |
 | `/sustainability` | Safety, environment, communities and local content (illustrative) |
 | `/careers` | Disciplines, hiring, local-only interest form |
 | `/privacy`, `/terms` | Privacy and terms |
@@ -47,8 +46,8 @@ Requires Node.js 20.9+ (developed on Node 24).
 | `/equipment` | Searchable, filterable, sortable equipment catalogue |
 | `/equipment/[slug]` | Product detail with a photograph, specifications, datasheet generation, related equipment |
 | `/equipment/quote` | Multi-product quotation enquiry workflow |
-| `/insights` | Searchable editorial index with category filters |
-| `/insights/[slug]` | Long-form article template with share controls |
+| `/blog` | Searchable editorial index with category filters |
+| `/blog/[slug]` | Long-form article template with share controls |
 | `/consultation` | Structured business enquiry form |
 | `/contact` | Office details, illustrative location diagram, contact form |
 | `/credits` | Photography and licence credits |

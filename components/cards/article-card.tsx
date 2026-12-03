@@ -17,7 +17,7 @@ export function ArticleCard({
   if (variant === "feature") {
     return (
       <article className={cn("group relative", className)}>
-        <Link href={`/insights/${article.slug}`} className="grid gap-6 lg:grid-cols-12 lg:gap-10">
+        <Link href={`/blog/${article.slug}`} className="grid gap-6 lg:grid-cols-12 lg:gap-10">
           <div className="relative aspect-[16/10] overflow-hidden bg-ink-soft lg:col-span-7">
             <Image
               src={article.image}
@@ -55,7 +55,7 @@ export function ArticleCard({
 
   return (
     <article className={cn("group relative", className)}>
-      <Link href={`/insights/${article.slug}`} className="block">
+      <Link href={`/blog/${article.slug}`} className="block">
         <div
           className={cn(
             "relative overflow-hidden bg-ink-soft",

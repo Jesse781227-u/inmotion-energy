@@ -29,12 +29,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: article.title,
     description: article.excerpt,
-    alternates: { canonical: `/insights/${article.slug}` },
+    alternates: { canonical: `/blog/${article.slug}` },
     openGraph: {
       type: "article",
       title: article.title,
       description: article.excerpt,
-      url: `/insights/${article.slug}`,
+      url: `/blog/${article.slug}`,
       publishedTime: article.date,
       authors: [article.author],
       images: [
@@ -68,7 +68,7 @@ export default async function InsightArticlePage({ params }: PageProps) {
     })
     .slice(0, 3);
 
-  const url = absoluteUrl(`/insights/${article.slug}`);
+  const url = absoluteUrl(`/blog/${article.slug}`);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -97,7 +97,7 @@ export default async function InsightArticlePage({ params }: PageProps) {
             <Breadcrumb
               items={[
                 { label: "Home", href: "/" },
-                { label: "Insights", href: "/insights" },
+                { label: "Blog", href: "/blog" },
                 { label: article.category },
               ]}
             />
@@ -196,14 +196,14 @@ export default async function InsightArticlePage({ params }: PageProps) {
       <section className="relative overflow-hidden border-t border-bone/10 bg-ink-soft py-16 lg:py-24">
         <div className="shell relative">
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-bone/15 pb-5">
-            <TextLink href="/insights">All insights</TextLink>
+            <TextLink href="/blog">All posts</TextLink>
           </div>
           <h2 className="sr-only">Related articles</h2>
           <div className="divide-y divide-bone/10">
             {related.map((item, index) => (
               <Link
                 key={item.slug}
-                href={`/insights/${item.slug}`}
+                href={`/blog/${item.slug}`}
                 className="group grid gap-4 py-7 sm:grid-cols-12 sm:items-center sm:gap-6"
               >
                 <div className="min-w-0 sm:col-span-8">
@@ -228,7 +228,7 @@ export default async function InsightArticlePage({ params }: PageProps) {
         title="Working on something similar?"
         body="Tell us what the next phase of your project needs."
         primary={{ label: "Request a consultation", href: "/consultation" }}
-        secondary={{ label: "All insights", href: "/insights" }}
+        secondary={{ label: "All posts", href: "/blog" }}
       />
     </>
   );

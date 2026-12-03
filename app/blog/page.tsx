@@ -8,16 +8,16 @@ import { ArticleCard } from "@/components/cards/article-card";
 import { InsightsExplorer } from "@/components/editorial/insights-explorer";
 
 export const metadata: Metadata = {
-  title: "Insights",
+  title: "Blog",
   description:
     "Illustrative perspectives on asset development, exploration, equipment, oilfield services and HSE in the Nigerian energy sector. Demonstration editorial from Inmotion Energy.",
-  alternates: { canonical: "/insights" },
+  alternates: { canonical: "/blog" },
   openGraph: {
     type: "website",
-    title: "Insights",
+    title: "Blog",
     description:
       "Illustrative perspectives on asset development, exploration, equipment and the practical work of delivering energy projects.",
-    url: "/insights",
+    url: "/blog",
     images: [
       {
         url: "/images/insight-asset.jpg",
@@ -39,9 +39,9 @@ export default function InsightsPage() {
         size="lg"
         breadcrumb={[
           { label: "Home", href: "/" },
-          { label: "Insights" },
+          { label: "Blog" },
         ]}
-        title="Insights"
+        title="Blog"
         intro="Asset development, exploration, equipment and the practical work of delivering energy projects. Illustrative editorial."
       />
       <section className="relative overflow-hidden bg-ink pb-16 pt-12 lg:pb-24 lg:pt-16">

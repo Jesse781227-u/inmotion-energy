@@ -9,7 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
     "/about",
-    "/history",
     "/sustainability",
     "/careers",
     "/privacy",
@@ -20,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/what-we-do/oil-and-gas-services",
     "/projects",
     "/equipment",
-    "/insights",
+    "/blog",
     "/consultation",
     "/contact",
     "/credits",
@@ -46,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     })),
     ...articles.map((article) => ({
-      url: `${base}/insights/${article.slug}`,
+      url: `${base}/blog/${article.slug}`,
       lastModified: new Date(article.date),
       changeFrequency: "yearly" as const,
       priority: 0.5,

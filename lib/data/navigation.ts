@@ -5,9 +5,8 @@ export const mainNav: NavItem[] = [
   {
     label: "About",
     href: "/about",
-    description: "The company, its history and its commitments.",
+    description: "The company and its commitments.",
     children: [
-      { label: "Company history", href: "/history", description: "The company today and the industry it works in." },
       { label: "Sustainability", href: "/sustainability", description: "Safety, environment, communities and local content." },
       { label: "Careers", href: "/careers", description: "Teams and openings." },
     ],
@@ -36,7 +35,7 @@ export const mainNav: NavItem[] = [
   },
   { label: "Projects", href: "/projects" },
   { label: "Equipment", href: "/equipment" },
-  { label: "Insights", href: "/insights" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -45,11 +44,10 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
     title: "Company",
     links: [
       { label: "About", href: "/about" },
-      { label: "Company history", href: "/history" },
       { label: "Sustainability", href: "/sustainability" },
       { label: "Careers", href: "/careers" },
       { label: "Projects", href: "/projects" },
-      { label: "Insights", href: "/insights" },
+      { label: "Blog", href: "/blog" },
     ],
   },
   {

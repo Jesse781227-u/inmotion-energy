@@ -16,7 +16,6 @@ export const metadata: Metadata = {
 };
 
 const pages = [
-  { title: "History", href: "/history", image: "/images/offshore-dusk.jpg" },
   { title: "Projects", href: "/projects", image: "/images/project-asset.jpg" },
   { title: "Sustainability", href: "/sustainability", image: "/images/hse-team.jpg" },
   { title: "Careers", href: "/careers", image: "/images/welder.jpg" },
