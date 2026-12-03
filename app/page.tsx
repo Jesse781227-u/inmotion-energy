@@ -23,10 +23,9 @@ export default function HomePage() {
       "Nigerian oil and gas company focused on asset development, exploration and oil & gas services.",
     address: {
       "@type": "PostalAddress",
-      streetAddress: `${company.address.line1}, ${company.address.line2}`,
-      addressLocality: company.address.city,
+      streetAddress: company.address.line1,
+      addressLocality: `${company.address.line2}, ${company.address.city}`,
       addressRegion: company.address.state,
-      postalCode: company.address.postalCode,
       addressCountry: "NG",
     },
     telephone: company.phone,

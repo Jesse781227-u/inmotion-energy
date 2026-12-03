@@ -47,7 +47,6 @@ export interface CompanyProfile {
   phoneHref: string;
   hours: { days: string; time: string }[];
   businessAreas: string[];
-  coordinates: { lat: number; lng: number };
 }
 
 export interface Capability {

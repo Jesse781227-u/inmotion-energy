@@ -9,7 +9,7 @@ import { company, companyAddressLines } from "@/lib/data/company";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Inmotion Energy Limited at 33 Kumasi Crescent, office hours, telephone and a demonstration contact form.",
+    "Contact Inmotion Energy Limited at 6b Olajide Olabanji Street, Lekki, Lagos: office hours, telephone and a demonstration contact form.",
   alternates: { canonical: "/contact" },
 };
 
@@ -19,7 +19,7 @@ export default function ContactPage() {
       <PageHero
 
         title="Contact"
-        intro="Call or visit the Abuja office, or send an enquiry below."
+        intro="Call or visit the Lagos office, or send an enquiry below."
         breadcrumb={[
           { label: "Home", href: "/" },
           { label: "Contact" },

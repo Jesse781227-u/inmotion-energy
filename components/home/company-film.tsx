@@ -25,7 +25,7 @@ export function CompanyFilm() {
     <section className="bg-paper text-charcoal">
       <div className="shell grid gap-8 pb-16 pt-section lg:grid-cols-12 lg:gap-10">
         <h2 className="display text-display-lg lg:col-span-8">
-          Working across Nigeria’s oil and gas industry from Abuja.
+          Working across Nigeria’s oil and gas industry from Lagos.
         </h2>
         <div className="flex flex-col items-start gap-6 self-end lg:col-span-4">
           <TextLink href="/about" tone="light">

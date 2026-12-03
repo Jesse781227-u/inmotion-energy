@@ -29,7 +29,7 @@ export default function AboutPage() {
         size="lg"
         breadcrumb={[{ label: "Home", href: "/" }, { label: "About" }]}
         title="About Inmotion Energy"
-        intro="A Nigerian oil and gas company, based in Abuja."
+        intro="A Nigerian oil and gas company, based in Lagos."
         image="/images/about-hero.jpg"
         imageAlt="Offshore production platform illuminated at dusk, with its flare stack burning above the sea."
       />
@@ -75,7 +75,7 @@ export default function AboutPage() {
       </HorizontalScroll>
       <CTASection
         variant="dark"
-        title="Talk to the Abuja office"
+        title="Talk to the Lagos office"
         primary={{ label: "Request a consultation", href: "/consultation" }}
         secondary={{ label: "Contact the office", href: "/contact" }}
       />

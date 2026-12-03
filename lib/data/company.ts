@@ -6,11 +6,11 @@ export const company: CompanyProfile = {
   legalName: "Inmotion Energy Limited",
   tagline: "Powering the development of tomorrow's energy assets.",
   address: {
-    line1: "33 Kumasi Crescent",
-    line2: "Wuse 2",
-    city: "Abuja",
-    state: "FCT",
-    postalCode: "904101",
+    line1: "6b Olajide Olabanji Street",
+    line2: "Lekki",
+    city: "Lagos",
+    state: "Lagos",
+    postalCode: "",
     country: "Nigeria",
   },
   phone: "+234 811 202 0002",
@@ -24,13 +24,12 @@ export const company: CompanyProfile = {
     "Exploration",
     "Oil & Gas Services",
   ],
-  coordinates: { lat: 9.077, lng: 7.464 },
 };
 
 export const companyAddressLines = [
   company.address.line1,
-  `${company.address.line2}, ${company.address.city} ${company.address.postalCode}`,
-  `${company.address.state}, ${company.address.country}`,
+  `${company.address.line2}, ${company.address.city}`,
+  company.address.country,
 ];
 
 export const enquiryDisclosure =

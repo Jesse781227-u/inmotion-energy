@@ -41,7 +41,7 @@ export default function PrivacyPage() {
         },
         {
           title: "Contact",
-          body: [`Questions about privacy can be put to the Abuja office on ${company.phone}.`],
+          body: [`Questions about privacy can be put to the Lagos office on ${company.phone}.`],
         },
       ]}
       notice="This describes the demonstration website. It needs review by the company's lawyers before the forms are connected to anything, including against the Nigeria Data Protection Act."

@@ -63,7 +63,7 @@ export async function downloadPdf(content: PdfContent) {
     pdf.setFont("helvetica", "normal");
     pdf.setFontSize(6.5);
     pdf.setTextColor(180, 186, 196);
-    pdf.text("ENERGY LIMITED  ·  ABUJA, NIGERIA", margin, 50);
+    pdf.text("ENERGY LIMITED  ·  LAGOS, NIGERIA", margin, 50);
 
     pdf.setFont("helvetica", "bold");
     pdf.setFontSize(23);
@@ -205,7 +205,7 @@ export function downloadResource(resource: ResourceDocument) {
         heading: "Registered contact",
         table: [
           { label: "Company", value: company.name },
-          { label: "Address", value: `${company.address.line1}, ${company.address.line2}, ${company.address.city} ${company.address.postalCode}, ${company.address.state}, ${company.address.country}` },
+          { label: "Address", value: `${company.address.line1}, ${company.address.line2}, ${company.address.city}, ${company.address.country}` },
           { label: "Telephone", value: company.phone },
           { label: "Hours", value: "Mon–Thu 09:00–17:00 · Fri 09:00–15:00" },
         ],

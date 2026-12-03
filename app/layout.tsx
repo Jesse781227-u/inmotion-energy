@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     "exploration",
     "oilfield services",
     "equipment catalogue",
-    "Abuja energy company",
+    "Lagos energy company",
   ],
   authors: [{ name: "Inmotion Energy Limited" }],
   creator: "Inmotion Energy Limited",
