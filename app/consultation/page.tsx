@@ -13,24 +13,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/consultation" },
 };
 
-const guidance = [
-  {
-    index: "01",
-    title: "The opportunity",
-    body: "Asset, acreage, field or equipment requirement — and where it sits in its lifecycle.",
-  },
-  {
-    index: "02",
-    title: "The decision",
-    body: "What needs to be decided, by when, and what the next milestone looks like.",
-  },
-  {
-    index: "03",
-    title: "The constraints",
-    body: "Location, data, commercial structure, schedule, safety or regulatory considerations.",
-  },
-];
-
 export default function ConsultationPage() {
   return (
     <>
@@ -71,20 +53,6 @@ export default function ConsultationPage() {
                 >
                   Office &amp; map
                 </Link>
-              </div>
-              <div className="mt-4 border border-bone/15 p-6">
-                <ul className="mt-4 space-y-4">
-                  {guidance.map((item) => (
-                    <li key={item.index} className="flex gap-4">
-                      <div>
-                        <p className="text-base font-medium text-bone/75">{item.title}</p>
-                        <p className="mt-1 text-sm leading-relaxed text-bone/60">
-                          {item.body}
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
               </div>
               <DemoNotice className="mt-4">
                 This is a demonstration consultation form. Submissions are validated and

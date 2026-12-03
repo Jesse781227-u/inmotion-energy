@@ -35,9 +35,9 @@ Requires Node.js 20.9+ (developed on Node 24).
 | `/` | Homepage: scroll-driven 3D descent from platform to seabed, company film, process, sideways project gallery, insights, consultation CTA |
 | `/about` | Company overview, vision and mission, values, operating philosophy, HSE, governance, profile download |
 | `/history` | Company today and public industry timeline |
-| `/leadership`, `/hse`, `/sustainability`, `/suppliers` | Company statements (illustrative) |
+| `/sustainability` | Safety, environment, communities and local content (illustrative) |
 | `/careers` | Disciplines, hiring, local-only interest form |
-| `/faq`, `/privacy`, `/terms` | Questions, privacy and terms |
+| `/privacy`, `/terms` | Privacy and terms |
 | `/what-we-do` | Overview of the three business areas |
 | `/what-we-do/asset-development` | Asset development page |
 | `/what-we-do/exploration` | Exploration page |
@@ -49,9 +49,6 @@ Requires Node.js 20.9+ (developed on Node 24).
 | `/equipment/quote` | Multi-product quotation enquiry workflow |
 | `/insights` | Searchable editorial index with category filters |
 | `/insights/[slug]` | Long-form article template with share controls |
-| `/news` | Demonstration newsroom |
-| `/news/[slug]` | Announcement detail |
-| `/resources` | Document library with browser-generated PDFs |
 | `/consultation` | Structured business enquiry form |
 | `/contact` | Office details, illustrative location diagram, contact form |
 | `/credits` | Photography and licence credits |
@@ -62,7 +59,7 @@ Requires Node.js 20.9+ (developed on Node 24).
 - **3D**: one React Three Fiber scene on the homepage, from the platform down to the seabed. It renders only while visible. Reduced-motion visitors and browsers without WebGL get an image.
 - **Motion**: Motion (framer-motion) for scroll-linked scenes, reveals, filtering and page transitions; Lenis for smooth scrolling.
 - **Equipment enquiry**: add products to a browser-local enquiry list, edit quantities, complete a validated quotation form and receive a demo confirmation with a local reference. No email is sent.
-- **PDF generation**: corporate resources and equipment datasheets are generated in the browser with jsPDF and clearly marked as illustrative.
+- **PDF generation**: equipment datasheets are generated in the browser with jsPDF and clearly marked as illustrative.
 - **Forms**: native validation helpers, accessible error messages, focus management and simulated submission states. Enquiries are stored in `localStorage` only so the confirmation statement is accurate.
 
 ### Quality
@@ -113,8 +110,7 @@ All content is centralised under `lib/data/`:
 - `services.ts` — three business areas
 - `projects.ts` — illustrative project portfolio
 - `equipment.ts` — illustrative equipment catalogue
-- `articles.ts` / `news.ts` — editorial demonstration content
-- `resources.ts` — document library
+- `articles.ts` — editorial demonstration content
 - `credits.ts` — image attribution
 
 To connect a CMS or backend later, replace these modules with data-fetching functions that return the same TypeScript interfaces. Form handlers are isolated in `components/forms` and `components/commercial/quotation-form.tsx`; replace the `setTimeout` simulation and `saveDemoSubmission` calls with real API requests.
@@ -126,7 +122,7 @@ To connect a CMS or backend later, replace these modules with data-fetching func
 This is a frontend demonstration prepared for Inmotion Energy Limited.
 
 - The company name, business areas, office address, telephone number and operating hours are supplied company information.
-- Every project, equipment item, manufacturer, article, news item and downloadable document is illustrative demonstration content.
+- Every project, equipment item, manufacturer, article and downloadable datasheet is illustrative demonstration content.
 - No project, client relationship, certification, registration, management profile, operational statistic or commercial relationship is represented as real.
 - The logo is a bespoke placeholder mark created for this concept, not a supplied brand asset.
 - Enquiries are captured in the browser only. No email, server storage, CMS, payment or order is created.

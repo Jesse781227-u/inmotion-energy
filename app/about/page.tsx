@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { company, companyAddressLines } from "@/lib/data/company";
-import { resources } from "@/lib/data/resources";
 import { PageHero } from "@/components/ui/page-hero";
-import { SectionHeader } from "@/components/ui/section";
 import { CTASection } from "@/components/ui/cta-section";
 import { ImageReveal } from "@/components/motion/reveal";
-import { DownloadBlock } from "@/components/corporate/download-block";
 import { MetaList } from "@/components/corporate/meta-list";
 import { HorizontalScroll } from "@/components/motion/horizontal-scroll";
 import Link from "next/link";
@@ -20,14 +17,12 @@ export const metadata: Metadata = {
 
 const pages = [
   { title: "History", href: "/history", image: "/images/offshore-dusk.jpg" },
-  { title: "Leadership", href: "/leadership", image: "/images/refinery-aerial-2.jpg" },
-  { title: "Health and safety", href: "/hse", image: "/images/hse-team.jpg" },
-  { title: "Sustainability", href: "/sustainability", image: "/images/pipeline.jpg" },
+  { title: "Projects", href: "/projects", image: "/images/project-asset.jpg" },
+  { title: "Sustainability", href: "/sustainability", image: "/images/hse-team.jpg" },
   { title: "Careers", href: "/careers", image: "/images/welder.jpg" },
 ];
 
 export default function AboutPage() {
-  const profile = resources.find((resource) => resource.slug === "corporate-profile");
 
   return (
     <>
@@ -79,22 +74,6 @@ export default function AboutPage() {
           </Link>
         ))}
       </HorizontalScroll>
-      <section className="bg-paper py-section text-charcoal">
-        <div className="shell">
-          <SectionHeader tone="light" title="Company profile" />
-          <DownloadBlock
-            className="mt-10"
-            tone="light"
-            title={profile?.title ?? "Corporate Profile"}
-            description="A short overview of the company."
-            file={profile?.file ?? "/documents/corporate-profile.pdf"}
-            fileLabel="Download profile"
-            meta={["PDF", profile?.fileSize ?? "Generated on demand"]}
-            note="Illustrative document."
-            secondary={{ label: "Resources library", href: "/resources" }}
-          />
-        </div>
-      </section>
       <CTASection
         variant="dark"
         title="Talk to the Abuja office"

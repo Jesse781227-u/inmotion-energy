@@ -141,11 +141,6 @@ export default function CreditsPage() {
                     is implied.
                   </DemoNotice>
                 </div>
-                <div className="mt-8">
-                  <ButtonLink href="/resources" variant="dark">
-                    Back to resources
-                  </ButtonLink>
-                </div>
               </div>
             </aside>
             <div className="min-w-0 lg:col-span-8">

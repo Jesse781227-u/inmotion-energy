@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 import { projects } from "@/lib/data/projects";
 import { equipment } from "@/lib/data/equipment";
 import { articles } from "@/lib/data/articles";
-import { news } from "@/lib/data/news";
 
 const base = "https://inmotionenergy.example";
 
@@ -11,12 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/about",
     "/history",
-    "/leadership",
-    "/hse",
     "/sustainability",
     "/careers",
-    "/suppliers",
-    "/faq",
     "/privacy",
     "/terms",
     "/what-we-do",
@@ -26,8 +21,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/projects",
     "/equipment",
     "/insights",
-    "/news",
-    "/resources",
     "/consultation",
     "/contact",
     "/credits",
@@ -55,12 +48,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...articles.map((article) => ({
       url: `${base}/insights/${article.slug}`,
       lastModified: new Date(article.date),
-      changeFrequency: "yearly" as const,
-      priority: 0.5,
-    })),
-    ...news.map((item) => ({
-      url: `${base}/news/${item.slug}`,
-      lastModified: new Date(item.date),
       changeFrequency: "yearly" as const,
       priority: 0.5,
     })),

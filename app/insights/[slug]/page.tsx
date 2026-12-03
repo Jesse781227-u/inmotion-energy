@@ -228,7 +228,7 @@ export default async function InsightArticlePage({ params }: PageProps) {
         title="Working on something similar?"
         body="Tell us what the next phase of your project needs."
         primary={{ label: "Request a consultation", href: "/consultation" }}
-        secondary={{ label: "Browse resources", href: "/resources" }}
+        secondary={{ label: "All insights", href: "/insights" }}
       />
     </>
   );
