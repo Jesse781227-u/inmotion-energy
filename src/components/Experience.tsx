@@ -10,13 +10,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { businessAreas } from "@/lib/data/services";
 import { useScene } from "@/components/three/scene-stage";
 import { ButtonLink, TextLink } from "@/components/ui/button";
-import { LogoMark } from "@/components/ui/logo";
 import { useSmoothScroll } from "@/components/providers/smooth-scroll";
 import { TelemetryHUD } from "@/src/components/ui/TelemetryHUD";
 import { frameState, useExperienceStore } from "@/src/store/useExperienceStore";
 
 const SceneContainer = dynamic(() => import("@/src/components/canvas/SceneContainer"), { ssr: false });
-const LoaderOverlay = dynamic(() => import("@/src/components/ui/LoaderOverlay"), { ssr: false });
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -91,8 +89,62 @@ function Panel({ children, onFocus }: { children: ReactNode; onFocus: () => void
   );
 }
 
+const build = [0.16, 1, 0.3, 1] as const;
+
+/** The logo assembles itself: the pale panel rises, the band slides down onto it, the fold opens. */
+function BuildMark() {
+  const reduced = useReducedMotion();
+  const piece = (delay: number) => ({ duration: reduced ? 0 : 0.9, delay: reduced ? 0 : delay, ease: build });
+  return (
+    <motion.svg
+      viewBox="95 90 1065 1000"
+      fill="none"
+      aria-hidden="true"
+      className="h-16 w-16 overflow-visible text-bone sm:h-20 sm:w-20"
+      animate={reduced ? undefined : { scale: [1, 1.045, 1] }}
+      transition={{ duration: 2.2, delay: 1.7, repeat: Infinity, ease: "easeInOut" }}
+    >
+      <defs>
+        <linearGradient id="build-band" x1="640" y1="600" x2="870" y2="830" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#FF7A00" />
+          <stop offset="0.55" stopColor="#FF2A1F" />
+          <stop offset="1" stopColor="#FF0A3C" />
+        </linearGradient>
+        <linearGradient id="build-fold" x1="930" y1="760" x2="1150" y2="1060" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#86003F" />
+          <stop offset="0.6" stopColor="#D0062F" />
+          <stop offset="1" stopColor="#FF3A0A" />
+        </linearGradient>
+      </defs>
+      <motion.path
+        d="M107 550 635 100 888 333 107 1012Z"
+        fill="currentColor"
+        style={{ transformBox: "fill-box", transformOrigin: "0% 100%" }}
+        initial={{ opacity: 0, scale: 0.55, x: -40, y: 40 }}
+        animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
+        transition={piece(0.1)}
+      />
+      <motion.path
+        d="M355 845 915 355 1148 577 590 1082Z"
+        fill="url(#build-band)"
+        initial={{ opacity: 0, x: 260, y: -230 }}
+        animate={{ opacity: 1, x: 0, y: 0 }}
+        transition={piece(0.55)}
+      />
+      <motion.path
+        d="M890 818 1148 577 1148 1082Z"
+        fill="url(#build-fold)"
+        style={{ transformBox: "fill-box", transformOrigin: "100% 0%" }}
+        initial={{ opacity: 0, scaleX: 0 }}
+        animate={{ opacity: 1, scaleX: 1 }}
+        transition={piece(1.05)}
+      />
+    </motion.svg>
+  );
+}
+
 /** Covers the page until the opening scene has loaded and drawn its first frame. */
-function LoadingCover({ show, children }: { show: boolean; children: ReactNode }) {
+function LoadingCover({ show }: { show: boolean }) {
   return (
     <AnimatePresence>
       {show && (
@@ -103,12 +155,11 @@ function LoadingCover({ show, children }: { show: boolean; children: ReactNode }
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.9, ease: "easeOut" }}
-          className="fixed inset-0 z-[200] flex items-center justify-center bg-ink text-bone"
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-ink"
         >
-          <div className="flex w-44 flex-col items-center gap-7">
-            <LogoMark className="h-11 w-11" />
-            <div className="h-[2px] w-full">{children}</div>
-          </div>
+          <motion.div exit={{ scale: 1.15 }} transition={{ duration: 0.9, ease: build }}>
+            <BuildMark />
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
@@ -211,7 +262,7 @@ export function Experience() {
 
   return (
     <section ref={section} className="relative h-[700vh] bg-ink">
-      <LoadingCover show={loading}>{show && <LoaderOverlay ready={ready} />}</LoadingCover>
+      <LoadingCover show={loading} />
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div ref={ref} className="absolute inset-0">
           {show && (
